@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Betting Expert SaaS{% endblock %}</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <script defer src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}">
+    {% block head %}{% endblock %}
+  </head>
+  <body class="min-h-screen bg-slate-950 text-slate-100 antialiased">
+    <div class="page-gradient"></div>
+    <div class="page-noise"></div>
+    <div class="relative mx-auto flex min-h-screen max-w-7xl flex-col px-4 py-6 sm:px-6 lg:px-8">
+      <header class="mb-8 flex flex-col gap-4 rounded-3xl border border-white/10 bg-slate-900/60 px-6 py-5 shadow-2xl shadow-cyan-950/20 backdrop-blur-xl sm:flex-row sm:items-center sm:justify-between">
+        <div>
+          <p class="text-xs uppercase tracking-[0.4em] text-cyan-300/80">Betting Expert SaaS</p>
+          <h1 class="mt-2 text-2xl font-semibold text-white sm:text-3xl">Système expert multisport</h1>
+          <p class="mt-2 max-w-2xl text-sm text-slate-300">Architecture Flask orientée objet pour le football, le basketball et le tennis, avec scraping asynchrone, IA Gemini et suivi des value bets.</p>
+          <nav class="mt-4 flex flex-wrap gap-2 text-xs uppercase tracking-[0.18em]">
+            <a
+              href="{{ url_for('web.dashboard') }}"
+              class="rounded-full border px-3 py-1.5 transition {% if request.endpoint == 'web.dashboard' %}border-cyan-400/50 bg-cyan-500/15 text-cyan-200{% else %}border-white/10 bg-white/5 text-slate-300 hover:border-cyan-400/30 hover:text-white{% endif %}"
+            >
+              Dashboard
+            </a>
+            <a
+              href="{{ url_for('web.todays_matches') }}"
+              class="rounded-full border px-3 py-1.5 transition {% if request.endpoint == 'web.todays_matches' %}border-cyan-400/50 bg-cyan-500/15 text-cyan-200{% else %}border-white/10 bg-white/5 text-slate-300 hover:border-cyan-400/30 hover:text-white{% endif %}"
+            >
+              Matchs du jour
+            </a>
+          </nav>
+        </div>
+        <div class="grid grid-cols-2 gap-3 text-right text-xs text-slate-300 sm:grid-cols-1">
+          <div class="rounded-2xl border border-emerald-400/20 bg-emerald-500/10 px-4 py-3">
+            <div class="text-emerald-300">Statut</div>
+            <div class="mt-1 text-sm font-semibold text-white">En ligne</div>
+          </div>
+          <div class="rounded-2xl border border-cyan-400/20 bg-cyan-500/10 px-4 py-3">
+            <div class="text-cyan-300">Moteur IA</div>
+            <div class="mt-1 text-sm font-semibold text-white">Gemini Ready</div>
+          </div>
+        </div>
+      </header>
+
+      <main class="flex-1">
+        {% block content %}{% endblock %}
+      </main>
+    </div>
+  </body>
+</html>

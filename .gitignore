@@ -1,0 +1,17 @@
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.env
+.env.*
+!.env.example
+.venv/
+venv/
+instance/
+.pytest_cache/
+.mypy_cache/
+ruff_cache/
+.coverage
+coverage.xml
+*.db
+.DS_Store

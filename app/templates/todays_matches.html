@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+
+{% block title %}{{ page_title }} | Betting Expert SaaS{% endblock %}
+
+{% block content %}
+  <section class="rounded-3xl border border-white/10 bg-slate-900/70 p-6 shadow-2xl shadow-cyan-950/20 backdrop-blur-xl">
+    <div class="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+      <div>
+        <p class="text-sm uppercase tracking-[0.35em] text-cyan-300/80">FCStats</p>
+        <h2 class="mt-2 text-3xl font-semibold text-white">{{ page_title }}</h2>
+        <p class="mt-3 text-sm text-slate-300">Extraction automatique depuis FCStats (heures ou scores selon le statut du match).</p>
+      </div>
+      <div class="flex flex-wrap items-center gap-2">
+        <a
+          href="{{ url_for('web.todays_matches', day='today') }}"
+          class="inline-flex items-center justify-center rounded-full border px-4 py-2 text-xs uppercase tracking-[0.2em] transition {% if current_day == 'today' %}border-cyan-400/50 bg-cyan-500/15 text-cyan-200{% else %}border-white/10 bg-white/5 text-slate-300 hover:border-cyan-400/30 hover:text-white{% endif %}"
+        >
+          Aujourd'hui
+        </a>
+        <a
+          href="{{ url_for('web.todays_matches', day='tomorrow') }}"
+          class="inline-flex items-center justify-center rounded-full border px-4 py-2 text-xs uppercase tracking-[0.2em] transition {% if current_day == 'tomorrow' %}border-cyan-400/50 bg-cyan-500/15 text-cyan-200{% else %}border-white/10 bg-white/5 text-slate-300 hover:border-cyan-400/30 hover:text-white{% endif %}"
+        >
+          Demain
+        </a>
+        <a
+          href="{{ url_for('web.todays_matches', day=current_day) }}"
+          class="inline-flex items-center justify-center rounded-full border border-cyan-400/30 bg-cyan-500/10 px-4 py-2 text-xs uppercase tracking-[0.2em] text-cyan-200 transition hover:bg-cyan-500/20"
+        >
+          Rafraichir
+        </a>
+      </div>
+    </div>
+
+    <div class="mt-5 rounded-2xl border border-white/10 bg-slate-950/50 p-4 text-xs text-slate-400">
+      Source {{ source_name }}: <a class="text-cyan-300 hover:text-cyan-200" href="{{ source_url }}" target="_blank" rel="noopener noreferrer">{{ source_url }}</a>
+    </div>
+
+    {% if error_message %}
+      <div class="mt-5 rounded-2xl border border-rose-400/30 bg-rose-500/10 p-4 text-sm text-rose-200">
+        {{ error_message }}
+      </div>
+    {% endif %}
+
+    <div class="mt-6 overflow-hidden rounded-2xl border border-white/10">
+      <div class="overflow-x-auto">
+        <table class="min-w-full divide-y divide-white/10 text-left text-sm">
+          <thead class="bg-slate-900 text-slate-300">
+            <tr>
+              <th class="px-4 py-3 font-medium">Equipe domicile</th>
+              <th class="px-4 py-3 font-medium">Heure / Score</th>
+              <th class="px-4 py-3 font-medium">Equipe visiteur</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-white/10 bg-slate-950/40">
+            {% for match in matches %}
+              <tr>
+                <td class="px-4 py-3 text-white">{{ match.home }}</td>
+                <td class="px-4 py-3 text-slate-200">{{ match.time_or_score }}</td>
+                <td class="px-4 py-3 text-white">{{ match.away }}</td>
+              </tr>
+            {% else %}
+              <tr>
+                <td colspan="3" class="px-4 py-6 text-slate-400">Aucun match trouve pour cette date.</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+{% endblock %}
